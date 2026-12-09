@@ -71,7 +71,7 @@ func (s *ClamdScanner) ScanBytes(ctx context.Context, data []byte) (ScanResult, 
 		return ScanResult{Verdict: VerdictError, Detail: err.Error()}, fmt.Errorf("read clamd response: %w", err)
 	}
 
-	verdict := strings.TrimSpace(resp)
+	verdict := strings.TrimSpace(strings.TrimRight(resp, "\x00"))
 	if strings.HasSuffix(verdict, "FOUND") {
 		return ScanResult{Verdict: VerdictInfected, Detail: verdict}, nil
 	}
