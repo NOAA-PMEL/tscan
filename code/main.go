@@ -136,10 +136,8 @@ func clonePublishProperties(props *paho.PublishProperties) *paho.PublishProperti
 		cp.User = make([]paho.UserProperty, len(props.User))
 		copy(cp.User, props.User)
 	}
-	if len(props.SubscriptionIdentifier) > 0 {
-		// SubscriptionIdentifier is broker-to-client only; omit when publishing.
-		cp.SubscriptionIdentifier = nil
-	}
+	// SubscriptionIdentifier is broker-to-client only; omit when publishing.
+	cp.SubscriptionIdentifier = nil
 	// TopicAlias is connection-scoped; clear when re-publishing to outTopic.
 	cp.TopicAlias = nil
 	return &cp
