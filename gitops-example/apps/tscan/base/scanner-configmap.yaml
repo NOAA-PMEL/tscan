@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: tscan-config
+data:
+  TSCAN_MQTT_BROKER: "mqtt.default.svc.cluster.local"
+  TSCAN_MQTT_PORT: "1883"
+  TSCAN_MQTT_SHARED_GROUP: "tscan"
+  TSCAN_MQTT_INPUT_TOPICS: "tscan/in/#"
+  TSCAN_MQTT_OUTPUT_TOPIC: "tscan/out"
+  TSCAN_MQTT_INPUT_QOS: "1"
+  TSCAN_MQTT_OUTPUT_QOS: "1"
+  TSCAN_BACKEND: "clamd"
+  TSCAN_CLAMD_ADDR: "tscan-clamd:3310"
+  TSCAN_CLAMD_TIMEOUT_MS: "5000"
+  TSCAN_WORKERS: "16"

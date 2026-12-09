@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tscan-clamd
+  labels:
+    app: tscan-clamd
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: tscan-clamd
+  template:
+    metadata:
+      labels:
+        app: tscan-clamd
+    spec:
+      containers:
+        - name: clamav
+          image: clamav/clamav:1.4
+          ports:
+            - name: instream
+              containerPort: 3310
+              protocol: TCP
+          env:
+            - name: CLAMD_STARTUP_TIMEOUT
+              value: "1800"
+            - name: FRESHCLAM_CHECKS
+              value: "12"
+          resources:
+            requests:
+              cpu: 250m
+              memory: 2Gi
+            limits:
+              cpu: 1500m
+              memory: 3Gi
+          volumeMounts:
+            - name: clamav-db
+              mountPath: /var/lib/clamav
+            - name: clamav-config
+              mountPath: /etc/clamav/clamd.conf
+              subPath: clamd.conf
+            - name: clamav-config
+              mountPath: /etc/clamav/freshclam.conf
+              subPath: freshclam.conf
+      volumes:
+        - name: clamav-db
+          persistentVolumeClaim:
+            claimName: tscan-clamav-db
+        - name: clamav-config
+          configMap:
+            name: tscan-clamav-config

@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tscan
+  labels:
+    app: tscan
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: tscan
+  template:
+    metadata:
+      labels:
+        app: tscan
+    spec:
+      containers:
+        - name: scanner
+          image: ghcr.io/your-org/tscan:latest
+          envFrom:
+            - configMapRef:
+                name: tscan-config
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
