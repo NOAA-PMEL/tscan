@@ -13,7 +13,6 @@ RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -o /out/tscan .
 FROM scratch
 
 COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
-COPY --from=builder /usr/share/zoneinfo /usr/share/zoneinfo
 COPY --from=builder /out/tscan /tscan
 
 USER 65534:65534
